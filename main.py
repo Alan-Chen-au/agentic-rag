@@ -5,6 +5,7 @@ from langchain.chat_models import init_chat_model
 from langchain.tools import tool
 from langchain_community.document_loaders import WebBaseLoader
 from langchain_core.documents import Document
+from langchain_core.messages import HumanMessage
 from langchain_core.vectorstores import InMemoryVectorStore
 from langchain_openai import OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -85,8 +86,11 @@ def main():
         "Once you get the answer, look up common extensions of that method."
     )
 
-    for event in agent.stream({"messages": [{"role": "user", "content": query}]}, stream_mode="values", ):
-        event["messages"][-1].pretty_print()
+    # for event in agent.stream({"messages": [{"role": "user", "content": query}]}, stream_mode="values", ):
+    #     event["messages"][-1].pretty_print()
+
+    result = agent.invoke({"messages": HumanMessage(content=query)})
+    print(result["messages"][-1].content)
 
 
 if __name__ == '__main__':
