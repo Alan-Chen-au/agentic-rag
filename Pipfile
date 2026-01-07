@@ -1,0 +1,16 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+langchain-text-splitters = "*"
+langchain-community = "*"
+bs4 = "*"
+langchain = {extras = ["openai"], version = "*"}
+langchain-core = "*"
+
+[dev-packages]
+
+[requires]
+python_version = "3.12"
